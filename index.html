@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portofolio Syerly Amanda Putri, mahasiswa Pendidikan Bahasa dan Sastra Jawa Universitas Negeri Semarang, pengelola usaha kuliner Syeqer Mercon.">
+<meta name="theme-color" content="#14090e">
+<title>Syerly Amanda Putri | Portfolio</title>
+<style>
+:root{
+  --ink:#182238; --muted:#657087; --paper:#f6f8fc; --white:#fff;
+  --teal:#0bb6a6; --teal-dark:#087f79; --line:#e4e9f1; --navy:#12213a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:850;letter-spacing:-.04em;font-size:1.05rem}
+.brand span{color:var(--teal-dark)}
+nav{display:flex;gap:22px;font-size:.88rem;color:var(--muted)}
+nav a:hover{color:var(--teal-dark)}
+.hero{padding:76px 0 64px;background:radial-gradient(ellipse at 85% 10%,#d9f7f1 0,transparent 35%),linear-gradient(135deg,#fff 0%,#f4f8ff 100%)}
+.hero-grid{display:grid;grid-template-columns:1.45fr .75fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;border:1px solid #bcece5;background:#effcf9;color:var(--teal-dark);padding:6px 12px;border-radius:30px;font-size:.8rem;font-weight:750}
+h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.06;letter-spacing:-.06em;margin:20px 0}
+h1 span{color:var(--teal-dark)}
+.lead{font-size:1.08rem;color:var(--muted);max-width:650px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:12px;font-weight:750;border:1px solid var(--line)}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.secondary{background:#fff}
+.profile-card{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 18px 55px rgba(27,46,77,.08)}
+.avatar{width:124px;height:124px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#d8f7f0,#e4ebff);display:grid;place-items:center;margin-bottom:18px;border:4px solid #fff;box-shadow:0 5px 18px rgba(27,46,77,.12)} .avatar img{width:100%;height:100%;object-fit:cover;object-position:center}
+.profile-card h2{font-size:1.1rem;margin:0 0 4px}
+.profile-card p{margin:0;color:var(--muted);font-size:.9rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag{background:#f0f4f8;border-radius:30px;padding:5px 10px;font-size:.78rem;font-weight:700;color:#4e5a70}
+section{padding:68px 0}
+.section-head{max-width:700px;margin-bottom:30px}
+.kicker{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--teal-dark);font-weight:850}
+h2.section-title{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.045em;line-height:1.15;margin:8px 0 12px}
+.section-head p{color:var(--muted);margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin:0 0 8px;font-size:1.08rem}
+.card p{margin:0;color:var(--muted);font-size:.94rem}
+.meta{color:var(--teal-dark);font-size:.8rem;font-weight:800;margin-bottom:8px}
+.timeline{display:grid;gap:14px}
+.item{display:grid;grid-template-columns:150px 1fr;gap:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.date{font-size:.82rem;font-weight:800;color:var(--teal-dark)}
+.item h3{margin:0 0 3px;font-size:1rem}
+.item .sub{font-size:.87rem;color:var(--muted);margin-bottom:8px}
+.item p{margin:0;color:var(--muted);font-size:.92rem}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700;font-size:.9rem}
+.highlight{background:var(--navy);color:#fff;border-radius:24px;padding:34px;display:flex;justify-content:space-between;gap:28px;align-items:center}
+.highlight p{color:#c7d1e0;margin:8px 0 0;max-width:680px}
+.highlight .btn{background:#fff;color:var(--navy);border-color:#fff;white-space:nowrap}
+footer{background:#fff;border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem}
+footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){
+ nav{display:none}.hero{padding:52px 0}.hero-grid{grid-template-columns:1fr;gap:28px}
+ .grid2{grid-template-columns:1fr}.item{grid-template-columns:1fr;gap:7px}
+ .highlight{align-items:flex-start;flex-direction:column}
+ section{padding:52px 0}
+}
+
+.social-wrap{margin-top:26px}
+.social-title{font-size:1.05rem;font-weight:800;margin:0 0 14px}
+.social-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.social-card{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;transition:transform .2s,border-color .2s}
+.social-card:hover{transform:translateY(-3px);border-color:#9bded7}
+.social-top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.social-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#eef7f7;color:var(--navy);font-size:1.15rem;font-weight:850}
+.social-name{font-weight:800;line-height:1.25}
+.social-handle{font-size:.82rem;color:var(--muted)}
+.social-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+.social-stat strong{display:block;font-size:1.02rem;line-height:1.35}
+.social-stat span{font-size:.72rem;color:var(--muted)}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.contact-link{display:inline-flex;align-items:center;gap:8px;border:1px solid #d9e3ed;border-radius:12px;padding:10px 13px;background:#fff;font-size:.9rem;font-weight:700}
+.contact-link svg{width:18px;height:18px;flex-shrink:0}
+@media(max-width:760px){.social-grid{grid-template-columns:1fr}.social-card{padding:16px}.social-stats{max-width:360px}}
+
+
+.social-section{background:linear-gradient(135deg,#f5fbfa,#f6f8fc)}
+.social-feature{display:grid;grid-template-columns:.72fr 1.28fr;gap:28px;align-items:stretch}
+.social-intro{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.social-portrait{width:100%;height:340px;object-fit:cover;object-position:center 30%;border-radius:17px;margin-bottom:18px}
+.social-intro h3{margin:0 0 8px;font-size:1.3rem}
+.social-intro p{margin:0;color:var(--muted);font-size:.94rem}
+.social-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.social-profile{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 8px 25px rgba(20,39,66,.04)}
+.social-head{padding:15px 14px 12px;display:flex;align-items:center;gap:10px}
+.social-logo{width:42px;height:42px;border-radius:13px;background:#10131b;color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.social-logo svg{width:25px;height:25px;display:block}
+.social-label{font-weight:850;line-height:1.2}
+.social-handle{font-size:.78rem;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.social-numbers{display:grid;grid-template-columns:repeat(3,1fr);padding:0 12px 13px;gap:3px;text-align:center}
+.social-number strong{display:block;font-size:1.02rem;line-height:1.3}
+.social-number span{font-size:.68rem;color:var(--muted)}
+.social-shot{display:block;width:100%;height:340px;object-fit:cover;object-position:top center;border-top:1px solid var(--line);background:#111}
+.social-open{margin:12px;padding:9px 10px;border-radius:11px;text-align:center;background:#f0f7f6;color:var(--teal-dark);font-size:.8rem;font-weight:800}
+.contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.contact-link{display:inline-flex;align-items:center;gap:10px;border:1px solid #d9e3ed;border-radius:13px;padding:12px 15px;background:#fff;font-size:.9rem;font-weight:750}
+.contact-link svg{width:22px;height:22px;flex-shrink:0}
+
+.academic-feature{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,44px);align-items:center;margin-top:28px}
+.academic-photo-wrap{overflow:hidden;border-radius:22px;border:1px solid #e2e8f0;background:#f1f5f9;box-shadow:0 16px 40px rgba(15,23,42,.10)}
+.academic-photo{display:block;width:100%;height:clamp(320px,48vw,540px);object-fit:cover;object-position:center 45%}
+.academic-caption{padding:13px 16px;color:#64748b;font-size:.82rem;background:#fff}
+.academic-copy{display:grid;gap:16px}
+.academic-copy .card{margin:0}
+.academic-badge{display:inline-flex;align-items:center;gap:8px;width:max-content;border:1px solid #d6e9e4;border-radius:999px;padding:8px 12px;color:var(--teal-dark);background:#f0f8f6;font-size:.8rem;font-weight:800}
+@media(max-width:760px){.academic-feature{grid-template-columns:1fr}.academic-photo{height:440px;object-position:center 42%}}
+
+@media(max-width:850px){.social-feature{grid-template-columns:1fr}.social-portrait{height:300px;object-position:center 35%}.social-cards{grid-template-columns:1fr}.social-shot{height:460px;object-fit:contain}.social-profile{max-width:540px;width:100%;margin:auto}.social-numbers{padding-inline:20px}.social-number span{font-size:.78rem}}
+
+
+.certificate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.certificate-card{border:1px solid var(--line,#e2e8f0);border-radius:22px;overflow:hidden;background:var(--surface,#fff);box-shadow:0 10px 30px rgba(15,23,42,.05)}
+.certificate-preview{display:block;width:100%;height:245px;object-fit:contain;background:#f1f5f9;padding:12px;box-sizing:border-box}
+.certificate-info{padding:20px}
+.certificate-info h3{margin:0 0 8px;font-size:1.08rem}
+.certificate-info p{margin:0 0 12px;color:var(--muted,#64748b);line-height:1.65;font-size:.94rem}
+.certificate-meta{font-size:.82rem;color:var(--muted,#64748b);margin-bottom:16px}
+.certificate-actions{display:flex;flex-wrap:wrap;gap:10px}
+.certificate-link{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid #cbd5e1;border-radius:12px;padding:10px 14px;color:var(--ink,#0f172a);font-weight:700;font-size:.9rem}
+.certificate-link.primary{background:#0d9488;color:#fff;border-color:#0d9488}
+@media(max-width:720px){.certificate-grid{grid-template-columns:1fr}.certificate-preview{height:220px}}
+
+
+.book-feature{display:grid;grid-template-columns:minmax(250px,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-top:28px}
+.book-photo-frame{overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#fff;box-shadow:0 14px 38px rgba(15,23,42,.08)}
+.book-photo{display:block;width:100%;height:clamp(360px,48vw,560px);object-fit:cover;object-position:center 42%}
+.book-photo-caption{padding:13px 16px;color:var(--muted);font-size:.82rem;background:#fff}
+.book-copy{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px}
+.book-copy h3{margin:0 0 12px;font-size:1.35rem}
+.book-copy p{color:var(--muted);margin:0 0 14px}
+.book-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.book-tag{background:#effaf8;color:var(--teal-dark);border:1px solid #cdeee8;border-radius:30px;padding:6px 11px;font-size:.8rem;font-weight:750}
+@media(max-width:760px){.book-feature{grid-template-columns:1fr}.book-photo{height:440px;object-position:center 40%}.book-copy{padding:22px}}
+
+
+/* HR quick navigation */
+header .nav{gap:18px}
+nav .hr-shortcut{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:12px;color:var(--muted);font-weight:750;white-space:nowrap;transition:background .18s,color .18s}
+nav .hr-shortcut span{font-size:1rem;color:var(--teal-dark)}
+nav .hr-shortcut:hover{background:#eaf9f6;color:var(--teal-dark)}
+.hr-mobile-shortcuts{display:none}
+@media(max-width:760px){
+  nav{display:none}
+  .hr-mobile-shortcuts{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:8px 5px;border:1px solid rgba(220,230,239,.9);border-radius:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);box-shadow:0 12px 35px rgba(20,35,60,.16)}
+  .hr-mobile-shortcuts a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:5px 1px;border-radius:11px;color:#667085;font-size:.68rem;font-weight:800;white-space:nowrap}
+  .hr-mobile-shortcuts a span{font-size:1.15rem;line-height:1.2;color:var(--teal-dark)}
+  .hr-mobile-shortcuts a:active,.hr-mobile-shortcuts a:hover{background:#eaf9f6;color:var(--teal-dark)}
+  body{padding-bottom:90px}
+}
+
+
+/* Visual refinement based on the shared portfolio reference */
+:root{
+  --ink:#edf2ff;
+  --muted:#aab5cb;
+  --paper:#0b1020;
+  --white:#121a2d;
+  --teal:#58d6c5;
+  --teal-dark:#58d6c5;
+  --line:#26334c;
+  --navy:#121a2d;
+}
+body{
+  color:var(--ink);
+  background:linear-gradient(135deg,#0b1020 0%,#101a2c 58%,#0b1020 100%);
+}
+header{
+  background:rgba(11,16,32,.93);
+  border-bottom-color:var(--line);
+}
+.brand span{color:var(--teal)}
+nav{color:var(--muted)}
+nav .hr-shortcut{color:var(--muted)}
+nav .hr-shortcut span{color:var(--teal)}
+nav .hr-shortcut:hover{background:#172b3a;color:var(--teal)}
+.hero{
+  background:radial-gradient(ellipse at 85% 10%,rgba(88,214,197,.13),transparent 36%),
+             linear-gradient(135deg,#0b1020 0%,#101a2c 100%);
+}
+.eyebrow{
+  border-color:#315b61;
+  background:#132b35;
+  color:var(--teal);
+}
+h1 span{color:var(--teal)}
+.btn{border-color:var(--line);color:var(--ink);background:#121a2d}
+.btn.primary{background:var(--teal);color:#06201e;border-color:var(--teal)}
+.btn.secondary{background:#121a2d;color:var(--ink)}
+.profile-card,.card,.item,.social-card,.social-intro,.social-profile,
+.book-copy,.certificate-card,.contact-link{
+  background:linear-gradient(145deg,#141e33,#101827);
+  border-color:var(--line);
+  color:var(--ink);
+  box-shadow:none;
+}
+.profile-card p,.card p,.item p,.social-intro p,.book-copy p,
+.certificate-info p{color:var(--muted)}
+.meta,.date,.kicker{color:var(--teal)}
+.tag,.skill,.book-tag{
+  background:#172b3a;
+  border-color:#31505c;
+  color:#c8d4e9;
+}
+.book-tag{color:var(--teal)}
+.highlight{background:#121a2d;border:1px solid var(--line)}
+.social-section{background:linear-gradient(135deg,#0d1727,#0b1020)}
+.social-icon,.social-logo{background:#203148;color:var(--teal)}
+.social-head,.social-numbers{color:var(--ink)}
+.social-open{background:#172b3a;color:var(--teal)}
+.contact-link{background:#121a2d;border-color:var(--line);color:var(--ink)}
+.contact-link svg{color:var(--teal)}
+.academic-photo-wrap,.book-photo-frame{
+  border-color:var(--line);
+  background:#101827;
+  box-shadow:0 16px 40px rgba(0,0,0,.22);
+}
+.academic-caption,.book-photo-caption{background:#121a2d;color:var(--muted)}
+.academic-badge{background:#132b35;border-color:#315b61;color:var(--teal)}
+.certificate-preview{background:#101827}
+.certificate-link{border-color:#35445f;color:var(--ink);background:#121a2d}
+.certificate-link.primary{background:var(--teal);border-color:var(--teal);color:#06201e}
+footer{background:#0b1020;border-top-color:var(--line);color:var(--muted)}
+.hr-mobile-shortcuts{
+  border-color:#26334c;
+  background:rgba(12,18,33,.94);
+  box-shadow:0 12px 35px rgba(0,0,0,.35);
+}
+.hr-mobile-shortcuts a{color:#aab5cb}
+.hr-mobile-shortcuts a span{color:var(--teal)}
+.hr-mobile-shortcuts a:active,.hr-mobile-shortcuts a:hover{
+  background:#172b3a;color:var(--teal);
+}
+section[id]{scroll-margin-top:88px}
+@media(max-width:760px){
+  .hero{background:radial-gradient(ellipse at 80% 5%,rgba(88,214,197,.12),transparent 40%),#0b1020}
+}
+
+
+/* Syerly portfolio content refinements */
+.hero .profile-card .avatar{width:150px;height:150px}
+.hero .profile-card .avatar img{object-fit:cover;object-position:center 34%}
+.profile-card .tags{margin-top:16px}
+.photo-card{overflow:hidden;padding:0}
+.photo-card img{display:block;width:100%;height:300px;object-fit:cover}
+.photo-card .photo-caption{padding:14px 18px;color:var(--muted);font-size:.85rem}
+.social-shot{object-fit:contain;background:#0b1020}
+.certificate-preview{object-fit:contain}
+.contact-note{color:var(--muted);font-size:.9rem;margin-top:18px}
+@media(max-width:760px){.photo-card img{height:360px}}
+
+/* Maroon visual system, adapted to the Nashim portfolio layout */
+:root{
+  --ink:#f7edf0; --muted:#c4aeb5; --paper:#14090e; --white:#24131a;
+  --teal:#d88a9e; --teal-dark:#f0a8b8; --line:#4b2a36; --navy:#24131a;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{color:var(--ink);background:linear-gradient(135deg,#14090e 0%,#241019 58%,#14090e 100%)}
+header{background:rgba(20,9,14,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.brand span{color:var(--teal)}
+nav{color:var(--muted)}
+nav a:hover,nav .hr-shortcut:hover{color:var(--teal-dark);background:#351b27}
+nav .hr-shortcut span{color:var(--teal)}
+.hero{background:radial-gradient(ellipse at 85% 10%,rgba(216,138,158,.17),transparent 36%),linear-gradient(135deg,#14090e 0%,#241019 100%)}
+.eyebrow{border-color:#704052;background:#321a25;color:#f0a8b8}
+h1 span{color:var(--teal-dark)}
+.btn{border-color:var(--line);color:var(--ink);background:#24131a}
+.btn.primary{background:var(--teal);color:#241019;border-color:var(--teal)}
+.btn.secondary{background:#24131a;color:var(--ink)}
+.profile-card,.card,.item,.social-card,.social-intro,.social-profile,.book-copy,.certificate-card,.contact-link{
+ background:linear-gradient(145deg,#2b1720,#1d1016);border-color:var(--line);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.16)
+}
+.profile-card p,.card p,.item p,.social-intro p,.book-copy p,.certificate-info p{color:var(--muted)}
+.meta,.date,.kicker{color:var(--teal-dark)}
+.tag,.skill,.book-tag{background:#351d29;border-color:#684052;color:#f0dce2}
+.book-tag{color:#f0a8b8}
+.highlight{background:#2b1720;border:1px solid var(--line)}
+.social-section{background:linear-gradient(135deg,#1b0d13,#14090e)}
+.social-icon,.social-logo{background:#492638;color:#f0a8b8}
+.social-open{background:#351d29;color:#f0a8b8}
+.contact-link{background:#24131a;border-color:var(--line);color:var(--ink)}
+.contact-link svg{color:var(--teal-dark)}
+.academic-photo-wrap,.book-photo-frame{border-color:var(--line);background:#1d1016;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+.academic-caption,.book-photo-caption{background:#24131a;color:var(--muted)}
+.academic-badge{background:#351d29;border-color:#684052;color:#f0a8b8}
+.certificate-preview{background:#1d1016}
+.certificate-link{border-color:#684052;color:var(--ink);background:#24131a}
+.certificate-link.primary{background:var(--teal);border-color:var(--teal);color:#241019}
+footer{background:#14090e;border-top-color:var(--line);color:var(--muted)}
+.avatar{background:#492638;border-color:#f0a8b8;box-shadow:0 8px 25px rgba(0,0,0,.3)}
+.avatar img{object-position:center 30%}
+.photo-card{background:linear-gradient(145deg,#2b1720,#1d1016);border-color:var(--line)}
+.hr-mobile-shortcuts{display:none!important}
+header .nav{min-height:70px}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav .hr-shortcut{padding:9px 12px;border-radius:11px}
+section[id]{scroll-margin-top:90px}
+@media(max-width:760px){
+ header .nav{height:auto;min-height:64px;align-items:flex-start;flex-direction:column;padding:12px 0;gap:8px}
+ nav{display:flex;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:0 0 5px;scrollbar-width:thin}
+ nav .hr-shortcut{font-size:.78rem;padding:7px 9px}
+ .hero{background:radial-gradient(ellipse at 80% 5%,rgba(216,138,158,.14),transparent 40%),#14090e}
+ body{padding-bottom:0}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">SYERLY<span>.</span></a>
+    <nav aria-label="Navigasi portofolio">
+      <a class="hr-shortcut" href="#tentang"><span aria-hidden="true">♙</span> Profil</a>
+      <a class="hr-shortcut" href="#pengalaman"><span aria-hidden="true">▣</span> Pengalaman</a>
+      <a class="hr-shortcut" href="#usaha"><span aria-hidden="true">▤</span> Usaha</a>
+      <a class="hr-shortcut" href="#organisasi"><span aria-hidden="true">✦</span> Organisasi</a>
+      <a class="hr-shortcut" href="#kontak"><span aria-hidden="true">✉</span> Kontak</a>
+    </nav>
+  </div>
+</header>
+<div class="hr-mobile-shortcuts" aria-label="Navigasi portofolio">
+  <a href="#tentang"><span aria-hidden="true">♙</span>Profil</a>
+  <a href="#pengalaman"><span aria-hidden="true">▣</span>Pengalaman</a>
+  <a href="#usaha"><span aria-hidden="true">▤</span>Usaha</a>
+  <a href="#sertifikat"><span aria-hidden="true">✦</span>Sertifikat</a>
+  <a href="#kontak"><span aria-hidden="true">✉</span>Kontak</a>
+</div>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Portfolio · Mahasiswi</span>
+      <h1>Halo, saya<br><span>Syerly Amanda Putri.</span></h1>
+      <p class="lead">Mahasiswi Program Studi Pendidikan Bahasa dan Sastra Jawa, Universitas Negeri Semarang. Saya memiliki pengalaman magang di instansi pemerintahan, mengelola usaha kuliner mandiri, serta aktif dalam organisasi dan kegiatan kepemimpinan.</p>
+      <div class="actions">
+        <a class="btn primary" href="#pengalaman">Lihat pengalaman</a>
+        <a class="btn secondary" href="#kontak">Hubungi saya</a>
+      </div>
+    </div>
+    <aside class="profile-card">
+      <div class="avatar"><img src="assets/syerly-profile.jpg" alt="Foto profil Syerly Amanda Putri"></div>
+      <h2>Syerly Amanda Putri</h2>
+      <p>Education · Culinary · Organization</p>
+      <div class="tags">
+        <span class="tag">UNNES</span>
+        <span class="tag">Entrepreneurship</span>
+        <span class="tag">Communication</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">01 / Tentang Saya</div>
+      <h2 class="section-title">Menghubungkan pendidikan, pelayanan, dan kewirausahaan.</h2>
+      <p>Saya merupakan mahasiswi Program Studi Pendidikan Bahasa dan Sastra Jawa, Universitas Negeri Semarang. Saya memiliki pengalaman magang di Dinas Pendidikan Kota Tegal dan Dinas Pendidikan Kabupaten Tegal. Sejak 2024, saya juga menjalankan usaha kuliner mandiri bernama Syeqer Mercon. Pengalaman organisasi, kepanitiaan, dan menjadi ketua kelompok KKN membantu saya mengembangkan komunikasi, koordinasi, kepemimpinan, kerja sama tim, dan manajemen waktu.</p>
+    </div>
+    <div class="grid2">
+      <article class="card">
+        <div class="meta">PENDIDIKAN</div>
+        <h3>Pendidikan S1 · UNNES</h3>
+        <p>Program Studi Pendidikan Bahasa dan Sastra Jawa, Universitas Negeri Semarang.</p>
+      </article>
+      <article class="card">
+        <div class="meta">MINAT PROFESIONAL</div>
+        <h3>Pelayanan, operasional, dan kuliner</h3>
+        <p>Tertarik mengembangkan pengalaman dalam pelayanan pelanggan, administrasi, pengelolaan usaha, dan kegiatan operasional.</p>
+      </article>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <article class="card photo-card">
+        <img src="assets/syerly-profile.jpg" alt="Foto profesional Syerly Amanda Putri">
+        <div class="photo-caption">Foto profesional · Syerly Amanda Putri</div>
+      </article>
+      <article class="card">
+        <div class="meta">PROFIL PROFESIONAL</div>
+        <h3>Syerly Amanda Putri</h3>
+        <p>Mahasiswi Pendidikan Bahasa dan Sastra Jawa Universitas Negeri Semarang dengan pengalaman magang, organisasi, kepemimpinan, dan pengelolaan usaha kuliner mandiri.</p>
+        <div class="tags">
+          <span class="tag">Pendidikan</span>
+          <span class="tag">Administrasi</span>
+          <span class="tag">Kewirausahaan</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pengalaman">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">02 / Pengalaman</div>
+      <h2 class="section-title">Pengalaman yang membentuk keterampilan.</h2>
+      <p>Pengalaman di lingkungan instansi pemerintahan dan kegiatan usaha membangun kedisiplinan, tanggung jawab, komunikasi, serta kemampuan beradaptasi.</p>
+    </div>
+    <div class="timeline">
+      <article class="item">
+        <div class="date">JAN–FEB 2026</div>
+        <div>
+          <h3>Peserta Magang · Dinas Pendidikan Kabupaten Tegal</h3>
+          <div class="sub">5 Januari – 5 Februari 2026</div>
+          <p>Mengikuti kegiatan magang di lingkungan instansi pemerintahan, menjalankan tugas sesuai arahan pembimbing, dan beradaptasi dengan lingkungan kerja formal.</p>
+        </div>
+      </article>
+      <article class="item">
+        <div class="date">JUL–AGU 2025</div>
+        <div>
+          <h3>Peserta Magang · Dinas Pendidikan Kota Tegal</h3>
+          <div class="sub">14 Juli – 15 Agustus 2025</div>
+          <p>Mengikuti kegiatan magang dan mendukung pelaksanaan tugas di lingkungan instansi. Mengembangkan kedisiplinan, komunikasi, ketelitian, dan tanggung jawab.</p>
+        </div>
+      </article>
+      <article class="item">
+        <div class="date">2025</div>
+        <div>
+          <h3>Ketua Kelompok · Kuliah Kerja Nyata UNNES</h3>
+          <div class="sub">Program KKN Universitas Negeri Semarang</div>
+          <p>Memimpin dan mengoordinasikan anggota kelompok selama pelaksanaan KKN, membantu pembagian tanggung jawab, komunikasi kelompok, dan koordinasi kegiatan.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="usaha">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">03 / Usaha & Proyek</div>
+      <h2 class="section-title">Syeqer Mercon, usaha kuliner mandiri.</h2>
+      <p>Pengalaman membangun dan mengelola usaha kuliner sejak 2024.</p>
+    </div>
+    <div class="grid2">
+      <article class="card">
+        <div class="meta">USAHA KULINER · 2024–SEKARANG</div>
+        <h3>Syeqer Mercon</h3>
+        <p>Syeqer Mercon merupakan usaha kuliner kecil yang saya bangun dan kelola sejak 2024. Nama “Syeqer” diambil dari nama Syerly, sedangkan “Mercon” menggambarkan karakter menu ceker yang pedas. Produk yang ditawarkan meliputi ceker mercon dan dimsum.</p>
+        <div class="tags">
+          <span class="tag">Usaha mandiri</span>
+          <span class="tag">Produk kuliner</span>
+          <span class="tag">Pengelolaan usaha</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="meta">PENGALAMAN USAHA</div>
+        <h3>Pengelolaan dan pelayanan</h3>
+        <p>Pengalaman menjalankan usaha memberikan pemahaman praktis mengenai tanggung jawab terhadap produk, kegiatan operasional, dan pelayanan pelanggan.</p>
+      </article>
+    </div>
+    <div class="grid2" style="margin-top:18px">
+      <article class="card photo-card">
+        <div class="photo-caption">Syeqer Mercon · dokumentasi pemilik usaha</div>
+      </article>
+      <article class="card photo-card">
+        <img src="assets/syerly-profile.jpg" alt="Foto potret Syerly">
+        <div class="photo-caption">Syerly Amanda Putri</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="organisasi">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">04 / Organisasi & Kepemimpinan</div>
+      <h2 class="section-title">Kolaborasi, koordinasi, dan kepemimpinan.</h2>
+      <p>Pengalaman organisasi memberi kesempatan untuk bekerja bersama tim, menyusun kegiatan, dan menjalankan tanggung jawab sesuai peran.</p>
+    </div>
+    <div class="grid2">
+      <article class="card">
+        <div class="meta">ORGANISASI DAERAH</div>
+        <h3>FORMAT UNNES</h3>
+        <p>Forum Mahasiswa UNNES Tegal. Aktif mengikuti kepanitiaan dengan pengalaman di Divisi Acara, Humas, serta Publikasi dan Dokumentasi.</p>
+        <div class="tags"><span class="tag">Ketua Pelaksana</span><span class="tag">Upgrading</span><span class="tag">Buka Bersama</span></div>
+      </article>
+      <article class="card">
+        <div class="meta">KEPEMIMPINAN</div>
+        <h3>Ketua Kelompok KKN</h3>
+        <p>Memimpin koordinasi anggota, membantu pembagian tugas, serta menjaga komunikasi dan pelaksanaan kegiatan kelompok.</p>
+        <div class="tags"><span class="tag">Leadership</span><span class="tag">Teamwork</span><span class="tag">Time Management</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="sertifikat">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">05 / Sertifikat & Pelatihan</div>
+      <h2 class="section-title">Pelatihan dan kompetensi.</h2>
+      <p>Dokumen pelatihan yang mendukung pengembangan kompetensi digital dan minat pada bidang kuliner.</p>
+    </div>
+    <div class="certificate-grid">
+      <article class="certificate-card">
+        <div class="certificate-info">
+          <h3>Build a Full Website Using WordPress</h3>
+          <p>Project certificate dari Coursera Project Network. Materi berfokus pada pembuatan website menggunakan WordPress.</p>
+          <div class="certificate-meta">Coursera Project Network · 10 September 2025</div>
+          <div class="certificate-actions"><span class="certificate-link">Sertifikat tercantum</span></div>
+        </div>
+      </article>
+      <article class="certificate-card">
+        <div class="certificate-info">
+          <h3>Google Cloud Computing Foundations</h3>
+          <p>Pelatihan pengenalan konsep cloud, big data, machine learning, serta peran Google Cloud.</p>
+          <div class="certificate-meta">Google Cloud · 11 Juni 2025</div>
+          <div class="certificate-actions"><span class="certificate-link">Sertifikat tercantum</span></div>
+        </div>
+      </article>
+      <article class="certificate-card">
+        <div class="certificate-info">
+          <h3>Book Creator Certified Author</h3>
+          <p>Sertifikat penyelesaian kursus Book Creator Certified Author.</p>
+          <div class="certificate-meta">Book Creator · 2 Oktober 2025</div>
+          <div class="certificate-actions"><span class="certificate-link">Sertifikat tercantum</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="keahlian">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">06 / Keahlian</div>
+      <h2 class="section-title">Keahlian yang saya kembangkan.</h2>
+      <p>Kompetensi yang dapat digunakan dalam pekerjaan pelayanan, operasional, administrasi, dan kegiatan usaha.</p>
+    </div>
+    <div class="meta">HARD SKILL</div>
+    <div class="skills">
+      <span class="skill">Microsoft Office</span>
+      <span class="skill">Editing Foto & Video</span>
+      <span class="skill">Administrasi</span>
+      <span class="skill">Dokumentasi</span>
+      <span class="skill">Pengelolaan Usaha Kuliner</span>
+      <span class="skill">WordPress</span>
+    </div>
+    <div class="meta" style="margin-top:26px">SOFT SKILL</div>
+    <div class="skills">
+      <span class="skill">Komunikasi</span>
+      <span class="skill">Kerja Sama Tim</span>
+      <span class="skill">Kepemimpinan</span>
+      <span class="skill">Manajemen Waktu</span>
+      <span class="skill">Adaptasi</span>
+      <span class="skill">Ketelitian</span>
+    </div>
+  </div>
+</section>
+
+<section class="social-section" id="kontak">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">07 / Contact & Social Media</div>
+      <h2 class="section-title">Mari terhubung.</h2>
+      <p>Terbuka untuk peluang kerja, pengalaman baru, dan kolaborasi. Silakan hubungi saya melalui kontak berikut atau kunjungi media sosial.</p>
+    </div>
+    <div class="grid2">
+      <article class="card">
+        <div class="meta">SYERLY AMANDA PUTRI</div>
+        <h3>Education · Culinary · Organization</h3>
+        <p>Mahasiswi Pendidikan Bahasa dan Sastra Jawa, Universitas Negeri Semarang. Memiliki pengalaman magang, organisasi, kepemimpinan, dan menjalankan usaha kuliner mandiri.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://wa.me/6281546838254" target="_blank" rel="noopener">WhatsApp · 0815 4683 8254 ↗</a>
+          <a class="contact-link" href="mailto:syerlyputri0502@gmail.com">Email · syerlyputri0502@gmail.com ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="meta">SOCIAL MEDIA</div>
+        <h3>Profil media sosial</h3>
+        <p>Instagram dan TikTok untuk melihat aktivitas, konten, serta dokumentasi pribadi.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://www.instagram.com/syerlyputri_/" target="_blank" rel="noopener">Instagram · @syerlyputri_ ↗</a>
+          <a class="contact-link" href="https://www.tiktok.com/@celliimocha" target="_blank" rel="noopener">TikTok · @celliimocha ↗</a>
+        </div>
+      </article>
+    </div>
+    <div class="social-wrap">
+      <div class="social-title">Social media overview</div>
+      <div class="social-grid">
+        <a class="social-card" href="https://www.instagram.com/syerlyputri_/" target="_blank" rel="noopener">
+          <div class="social-top"><div class="social-icon">IG</div><div><div class="social-name">Instagram</div><div class="social-handle">@syerlyputri_</div></div></div>
+          <div class="social-stats">
+            <div class="social-stat"><strong>8</strong><span>Postingan</span></div>
+            <div class="social-stat"><strong>1.010</strong><span>Pengikut</span></div>
+            <div class="social-stat"><strong>722</strong><span>Mengikuti</span></div>
+          </div>
+          <div class="social-open">Buka profil Instagram ↗</div>
+        </a>
+        <a class="social-card" href="https://www.tiktok.com/@celliimocha" target="_blank" rel="noopener">
+          <div class="social-top"><div class="social-icon">TT</div><div><div class="social-name">TikTok</div><div class="social-handle">@celliimocha</div></div></div>
+          <div class="social-stats">
+            <div class="social-stat"><strong>251</strong><span>Mengikuti</span></div>
+            <div class="social-stat"><strong>335</strong><span>Pengikut</span></div>
+            <div class="social-stat"><strong>10,4 rb</strong><span>Suka</span></div>
+          </div>
+          <div class="social-open">Buka profil TikTok ↗</div>
+        </a>
+      </div>
+    </div>
+    <p class="contact-note">SYERLY AMANDA PUTRI · SEMARANG, INDONESIA</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 Syerly Amanda Putri</span><span>Portfolio profesional</span></div></footer>
+</body>
+</html>
